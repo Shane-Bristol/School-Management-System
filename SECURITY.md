@@ -37,7 +37,6 @@ The full analysis is in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 These are real gaps, listed so they are not mistaken for finished work:
 
 - Two-factor authentication is available but not yet required for administrators.
-- Login rate limiting is keyed by email and IP address together. A separate per-IP limit is planned.
 - Teachers can correct attendance for any past date in their own classes. Each change is logged, but a recent-days limit is under consideration.
 - Withdrawn students cannot be reinstated from the screen yet.
 - There is no deployment yet. HTTPS enforcement, trusted proxy settings, backups, and a restore test must be in place before any real use.
