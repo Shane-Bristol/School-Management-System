@@ -23,7 +23,7 @@ use App\Models\User;
 function makeUser(Role $role, bool $active = true): User
 {
     $user = User::factory()->create();
-    $user->forceFill(['role' => $role->value, 'is_active' => $active])->save();
+    $user->forceFill(['role' => $role->value, 'is_active' => $active, 'two_factor_confirmed_at' => $role === Role::Admin ? now() : null])->save();
 
     return $user->refresh();
 }

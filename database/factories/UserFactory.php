@@ -57,8 +57,24 @@ class UserFactory extends Factory
      */
     public function admin(): static
     {
+        // Administrators must have two-factor confirmed to hold any privileges.
         return $this->state(fn (array $attributes) => [
             'role' => Role::Admin->value,
+            'two_factor_secret' => encrypt('secret'),
+            'two_factor_recovery_codes' => encrypt(json_encode(['recovery-code-1'])),
+            'two_factor_confirmed_at' => now(),
+        ]);
+    }
+
+    /**
+     * Indicate that two-factor authentication is not set up.
+     */
+    public function withoutTwoFactor(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'two_factor_secret' => null,
+            'two_factor_recovery_codes' => null,
+            'two_factor_confirmed_at' => null,
         ]);
     }
 

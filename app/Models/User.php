@@ -56,7 +56,19 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         ];
     }
 
+    /**
+     * True only for an administrator who has confirmed two-factor authentication.
+     * An admin who has not is treated as having no privileges until they do.
+     */
     public function isAdmin(): bool
+    {
+        return $this->hasAdminRole() && $this->two_factor_confirmed_at !== null;
+    }
+
+    /**
+     * The raw role, regardless of two-factor status.
+     */
+    public function hasAdminRole(): bool
     {
         return $this->role === Role::Admin;
     }
