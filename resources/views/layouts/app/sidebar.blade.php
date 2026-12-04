@@ -15,6 +15,9 @@
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="book-open" :href="route('admin.subjects')" :current="request()->routeIs('admin.subjects')" wire:navigate>
+                            {{ __('Subjects') }}
+                    </flux:sidebar.item>
 
                     @can('viewAny', App\Models\Student::class)
                         <flux:sidebar.item icon="user-group" :href="route('students.index')" :current="request()->routeIs('students.index')" wire:navigate>
