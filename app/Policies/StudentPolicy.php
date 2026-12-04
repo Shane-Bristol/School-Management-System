@@ -51,6 +51,11 @@ class StudentPolicy
         return $user->isAdmin();
     }
 
+    public function reinstate(User $user, Student $student): bool
+    {
+        return $user->isAdmin();
+    }
+
     /**
      * Students are withdrawn, never deleted.
      */

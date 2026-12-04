@@ -28,6 +28,15 @@ new #[Title('Attendance')] class extends Component {
         Gate::authorize('viewAny', SchoolClass::class);
 
         $this->date = now()->format('Y-m-d');
+
+        // A class chosen through the page address (for example from the dashboard).
+        // It is only used if this user is allowed to use that class.
+        $requested = request()->query('classId');
+
+        if (is_string($requested) && ctype_digit($requested)) {
+            $this->classId = $requested;
+            $this->loadMarks();
+        }
     }
 
     /**

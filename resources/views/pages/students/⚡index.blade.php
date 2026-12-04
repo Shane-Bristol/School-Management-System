@@ -179,6 +179,34 @@ new #[Title('Students')] class extends Component {
         Flux::toast(variant: 'success', text: __('Student withdrawn.'));
     }
 
+    public function reinstate(int $studentId): void
+    {
+        $this->authorizeAdmin();
+
+        $student = Student::findOrFail($studentId);
+
+        Gate::authorize('reinstate', $student);
+
+        if ($student->status === StudentStatus::Active) {
+            Flux::toast(text: __('This student is already active.'));
+
+            return;
+        }
+
+        $student->forceFill(['status' => StudentStatus::Active->value])->save();
+
+        AuditLogger::record(
+            'reinstated',
+            $student,
+            ['status' => StudentStatus::Withdrawn->value],
+            ['status' => StudentStatus::Active->value],
+        );
+
+        unset($this->students);
+
+        Flux::toast(variant: 'success', text: __('Student reinstated.'));
+    }
+
     protected function resetForm(): void
     {
         $this->reset('firstName', 'lastName', 'dateOfBirth', 'classId', 'editingId');
@@ -264,6 +292,14 @@ new #[Title('Students')] class extends Component {
                                         wire:confirm="{{ __('Withdraw this student? They will stay on record but no longer appear as active.') }}"
                                     >
                                         {{ __('Withdraw') }}
+                                    </flux:button>
+                                @else
+                                    <flux:button
+                                        size="sm"
+                                        wire:click="reinstate({{ $student->id }})"
+                                        wire:confirm="{{ __('Reinstate this student as active?') }}"
+                                    >
+                                        {{ __('Reinstate') }}
                                     </flux:button>
                                 @endif
                             @endif

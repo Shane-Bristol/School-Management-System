@@ -178,7 +178,7 @@ new #[Title('Dashboard')] class extends Component {
                 <ul class="mt-2 space-y-1">
                     @foreach ($this->classesMissingAttendance as $class)
                         <li wire:key="missing-{{ $class->id }}">
-                            <a href="{{ route('attendance.index') }}" wire:navigate class="underline">
+                            <a href="{{ route('attendance.index', ['classId' => $class->id]) }}" wire:navigate class="underline">
                                 {{ $class->name }} ({{ $class->school_year }})
                             </a>
                         </li>
@@ -242,7 +242,7 @@ new #[Title('Dashboard')] class extends Component {
                             @endif
 
                             <div class="mt-3">
-                                <flux:button size="sm" :href="route('attendance.index')" wire:navigate>
+                                <flux:button size="sm" :href="route('attendance.index', ['classId' => $class['id']])" wire:navigate>
                                     {{ __('Take attendance') }}
                                 </flux:button>
                             </div>
